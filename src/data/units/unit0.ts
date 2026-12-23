@@ -1,0 +1,298 @@
+import type { StudyUnit } from '../../types/irrigation';
+
+export const SYLLABUS_METADATA = {
+  courseName: 'Fundamentos del Riego',
+  code: 'AG4023',
+  credits: 4,
+  hoursTheory: 3,
+  hoursPractice: 2,
+  prerequisite: 'AG3014 Fertilidad del Suelo',
+  institution: 'Universidad Nacional Agraria La Molina (UNALM) — Facultad de Agronomía — Depto. Académico de Suelos',
+  instructors: [
+    'Ing. Mg. Sc. Lorenzo Hurtado Leo',
+    'Dra. Consuelo Romero León',
+    'Ing. Sara Inés Malpica Minahuanca',
+    'Mg. Berthín Ticona Cortavitarte',
+  ],
+  summary:
+    'Estudio del sistema integrado agua–suelo–planta–atmósfera en relación con el manejo eficiente del agua de riego y la conservación racional de tierras áridas irrigadas para una agricultura moderna, rentable y sostenible.',
+  competencies: [
+    'Unidad I (Sem. 1–4): Diagnostica peligros del uso de aguas de calidad marginal (salinidad, alcalinidad, toxicidad y obturación).',
+    'Unidad II (Sem. 5–9): Recomienda prácticas especiales de riego, manejo de suelos salinos/alcalinos, selección de métodos y evaluación de módulos localizados.',
+    'Unidad III (Sem. 10–13): Determina variables hidrodinámicas, estado energético del agua, infiltración, necesidades hídricas y láminas neta y total.',
+    'Unidad IV (Sem. 14–16): Planifica, organiza y gerencia la programación del riego (superficie y RLAF) y propone programas de fertirriego.',
+  ],
+  practicesSchedule: [
+    { number: 1, week: 'Sem. 3', title: 'Interpretación de análisis de agua para recomendaciones de uso', unit: 'I' },
+    { number: 2, week: 'Sem. 5–6', title: 'Diseños y características de los sistemas de riego', unit: 'II' },
+    { number: 3, week: 'Sem. 7–9', title: 'Instalación, manejo y evaluación de sistemas localizados de riego (emisores, CU, bulbo)', unit: 'II' },
+    { number: 4, week: 'Sem. 10', title: 'Velocidad de infiltración del agua en el suelo (doble anillo)', unit: 'III' },
+    { number: 5, week: 'Sem. 11', title: 'Variables hidrodinámicas del suelo', unit: 'III' },
+    { number: 6, week: 'Sem. 12', title: 'Densidades del suelo', unit: 'III' },
+    { number: 7, week: 'Sem. 13', title: 'Curvas características de humedad y su uso en tecnificación del riego', unit: 'III' },
+    { number: 8, week: 'Sem. 15', title: 'Programación del riego en cultivos anuales y perennes', unit: 'IV' },
+  ],
+  bibliography: [
+    'Ayers, R.S. y Westcot, D. (1985). Calidad del agua para la agricultura. FAO Riego y Drenaje 29.',
+    'Allen, R. et al. (1998/2006). Evapotranspiración del cultivo. FAO Riego y Drenaje 56.',
+    'Bazán, R. (2017). Manual de procedimientos de los análisis de suelos y agua con fines de riego. INIA.',
+    'Domínguez, A. (1993). Fertirrigación. Mundi-Prensa.',
+    'Fuentes Yagüe, J.L. (1996). Técnicas de riego. Mundi-Prensa.',
+    'Martín de Santa Olalla, F. y De Juan Valero, J.A. (1993). Agronomía del Riego. Mundi-Prensa.',
+    'Moya Talens, J. (1994). Riego localizado y fertirrigación. Mundi-Prensa.',
+    'Pizarro, F. (1985/1990/1996). Drenaje agrícola y recuperación de suelos salinos / Riegos localizados de alta frecuencia (RLAF).',
+    'Rengasamy, P. et al. (2016). Exchangeable cations and clay dispersion. European Journal of Soil Science, 67(5): 659-665.',
+    'Rodríguez-Sinobas, L. et al. (2021). Multiscaling analysis of soil water content during irrigation events. Geoderma 382: 114777.',
+    'Vásquez, A. et al. (2017). Fundamentos de la Ingeniería de Riegos. Editorial UNALM.',
+    'Waller, P. & Yitayew, M. (2016). Irrigation and Drainage Engineering. Springer.',
+    'Weil, R.R. & Brady, N.C. (2017). The Nature and Properties of Soils, 15th ed.',
+  ],
+};
+
+export const UNIT_0: StudyUnit = {
+  id: '0',
+  code: 'Módulo 0',
+  title: 'Sílabo AG4023, Recursos Hídricos del Perú y Agronomía del Riego',
+  shortTitle: 'Contexto Perú & Agronomía',
+  weeks: 'Semana 1',
+  outcome:
+    'Comprende el sistema integrado agua–suelo–planta–atmósfera, la realidad hidro-edáfica del Perú, el concepto agronómico del riego y el estado energético del agua.',
+  accent: 'agua',
+  associatedPractices: ['Inducción al sílabo AG4023 y contexto hídrico nacional'],
+  lessons: [
+    {
+      id: 'm0-l1',
+      moduleId: '0',
+      order: 1,
+      title: 'Sílabo, Agronomía del Riego y las 4 Preguntas Clave',
+      subtitle: 'Definición de riego, principios agronómicos y arquitectura del curso AG4023',
+      durationMin: 6,
+      coreIdea: [
+        'El riego se define como la aplicación OPORTUNA de agua al perfil del suelo con el objetivo de reponer exactamente el agua consumida por la planta (evapotranspiración) sin degradar el recurso suelo.',
+        'La Agronomía del Riego integra 4 subsistemas acoplados: Agua (calidad y caudal), Suelo (almacenamiento y flujo), Planta (extracción radicular y fenología) y Atmósfera (demanda evaporativa).',
+        'Todo el curso AG4023 (04 créditos: 3 h teoría + 2 h práctica; requisito AG3014 Fertilidad del Suelo) se articula para responder cuatro decisiones operativas fundamentales en campo.',
+      ],
+      keyPoints: [
+        { title: 'Principio 1: Se riega el suelo (no la planta)', detail: 'El volumen almacenable y la velocidad de entrada dependen de las propiedades físicas del suelo (textura, estructura, Da, porosidad).' },
+        { title: 'Principio 2: Se riega el perfil (no la superficie)', detail: 'La lámina debe mojar el volumen explorado por las raíces efectivas (Z), evitando tanto riegos superficiales ineficientes como percolación profunda.' },
+        { title: 'Principio 3: Oportuno y eficiente', detail: 'Evita ambos extremos dañinos: el exceso (anoxia radicular, lavado de nutrientes, napa freática) y el déficit (estrés hídrico y caída de rendimiento).' },
+        { title: 'Principio 4: Volumen aplicado = volumen consumido', detail: 'La dosis se ajusta a la demanda atmosférica (ET₀) y al coeficiente de cultivo (Kc) en cada etapa fenológica.' },
+        { title: 'Las 4 preguntas clave', detail: '¿Por qué regar? (beneficios agronómicos) | ¿Cuándo regar? (frecuencia Fr) | ¿Cuánto regar? (lámina Lr / Nt) | ¿Cómo regar? (método y diseño hidráulico).' },
+      ],
+      thresholds: [
+        { label: 'Unidad I (Sem. 1–4)', range: 'Calidad de Agua', meaning: 'Salinidad, sodicidad, toxicidad, USSL, FAO-29 e índices.', status: 'optimo' },
+        { label: 'Unidad II (Sem. 5–9)', range: 'Salinidad & RLAF', meaning: 'FL, mezcla de aguas, acidificación, métodos, emisores y CU.', status: 'optimo' },
+        { label: 'Unidad III (Sem. 10–13)', range: 'Suelo–Planta', meaning: 'Variables hidrodinámicas, pF, potencial hídrico e infiltración.', status: 'optimo' },
+        { label: 'Unidad IV (Sem. 14–16)', range: 'Programación & Fertirriego', meaning: 'ET₀, Kc, RLAF, tiempos de riego y soluciones madre A/B/C.', status: 'optimo' },
+      ],
+      commonPitfall: {
+        title: 'Confundir "regar más" con "producir más"',
+        explanation: 'Un error frecuente en campo es aplicar láminas excesivas "por seguridad". Eso desplaza el aire del suelo (<12% espacio aéreo), induce asfixia radicular, lixivia nitratos y eleva la napa freática.',
+        howToAvoid: 'Verifica siempre el balance hídrico (lámina disponible vs. ETc) y recuerda que se riega el perfil radicular del suelo, no la superficie.',
+      },
+      modernBridge: {
+        title: 'De la programación por calendario al riego de precisión',
+        content: 'Hoy la agroexportación integra sensores continuos de humedad volumétrica/CE (FDR/TDR), imágenes satelitales (NDVI) y monitoreo de planta (Scholander) para ajustar "cuándo" y "cuánto" regar en tiempo real.',
+        tools: ['Sondas capacitivas multinivel (FDR/TDR)', 'Cámara de presión Scholander', 'Teledetección NDVI + Kc dual'],
+      },
+      microChecks: [
+        {
+          id: 'm0-l1-q1',
+          question: 'Según los 4 principios de la Agronomía del Riego, ¿qué entidad física se riega realmente?',
+          options: [
+            'El follaje de la planta para refrescarla',
+            'El perfil del suelo explorado por las raíces',
+            'Únicamente los primeros 5 cm superficiales',
+            'El canal de conducción principal',
+          ],
+          correctIndex: 1,
+          explanation: 'Se riega el suelo y específicamente el perfil radicular para reponer exactamente el agua consumida sin provocar anoxia ni percolación profunda.',
+        },
+      ],
+    },
+    {
+      id: 'm0-l2',
+      moduleId: '0',
+      order: 2,
+      title: 'Cuencas Hidrográficas y Recursos Hídricos del Perú',
+      subtitle: 'División de cuencas, tipos de evacuación, 3 vertientes y paradoja hídrica nacional',
+      durationMin: 7,
+      coreIdea: [
+        'Una cuenca hidrográfica es el espacio delimitado por las partes más altas de montañas y colinas (línea divisoria o divortium aquarum) donde el drenaje superficial converge hacia un río principal. Se compone de cuenca alta, cuenca media, valle o cuenca baja y desembocadura.',
+        'El Perú posee 3 vertientes y 106 cuencas hidrográficas (~12,200 lagunas, >1,007 ríos, disponibilidad media total 2,046,287 MMC/año), pero sufre una asimetría extrema: la vertiente del Pacífico alberga ~70% de la población con apenas 1.8% del agua superficial.',
+        'En usos consuntivos aproximados (18,993 MMC/año), la agricultura concentra el 85.6% (16,267 MMC), seguida del uso poblacional (7.2%), industrial (6.1%) y minero (1.1%). Por ello, mejorar la eficiencia de riego es la palanca más potente de seguridad hídrica del país.',
+      ],
+      keyPoints: [
+        { title: 'Jerarquía por tamaño y orden', detail: 'Cuenca: 50,000–800,000 ha (≥6° orden) | Subcuenca: 5,000–50,000 ha (4°–5° orden) | Microcuenca: <5,000 ha (1°–3° orden).' },
+        { title: 'Tipos según evacuación', detail: 'Exorreica (desemboca al mar, ej. Amazonas), Endorreica (circulación cerrada hacia lago/laguna, ej. Titicaca), Arreica (se evapora o infiltra sin desembocar, ej. Depresión de Qattara).' },
+        { title: 'Vertiente del Pacífico', detail: '53 cuencas | 21.7% del territorio (278,482 km²) | ~70% población | solo 1.8% del agua (37,364 MMC/año).' },
+        { title: 'Vertiente del Amazonas (Atlántico)', detail: '44 cuencas | 74.5% del territorio (958,500 km²) | ~26% población | 97.7% del agua (1,998,752 MMC/año).' },
+        { title: 'Vertiente del Lago Titicaca', detail: '9 cuencas | 3.8% del territorio (47,000 km²) | ~4% población | 0.5% del agua (10,172 MMC/año).' },
+      ],
+      thresholds: [
+        { label: 'Vertiente Pacífico', range: '1.8% del agua', meaning: '53 cuencas; sostiene ~70% de la población y la mayor agroexportación.', status: 'critico' },
+        { label: 'Vertiente Amazonas', range: '97.7% del agua', meaning: '44 cuencas; excedente hídrico y 74.5% de superficie nacional.', status: 'optimo' },
+        { label: 'Vertiente Titicaca', range: '0.5% del agua', meaning: '9 cuencas endorreicas; vulnerabilidad ante sequías altiplánicas.', status: 'alerta' },
+        { label: 'Uso Agrícola Consuntivo', range: '85.6% (16,267 MMC)', meaning: 'Principal usuario de agua dulce; alta prioridad de tecnificación.', status: 'alerta' },
+      ],
+      commonPitfall: {
+        title: 'Confundir cuenca endorreica con arreica',
+        explanation: 'Ambas carecen de salida al océano, pero en la endorreica el agua sí llega a un cuerpo lacustre o pantano (ej. Lago Titicaca), mientras que en la arreica se evapora o infiltra por completo antes de alcanzar una masa de agua.',
+        howToAvoid: 'Asocia "Endo" = lago interior (Titicaca) y "Arreica" = árida/se pierde en el desierto (Qattara).',
+      },
+      debugNote: {
+        title: 'Actualización de cifras históricas de glaciares y población (Perú)',
+        slideText: 'Las diapositivas citan INRENA (1995) con ~18.4 millones en la vertiente del Pacífico y ANA (2014) con 42.64% de pérdida glaciar desde 1970 (ej. Coropuna bajó de 122.7 km² en 1955 a 56.7 km² en 2003; Huaytapallana impactando el Mantaro, que aporta ~40% de la energía nacional).',
+        correction: 'El inventario reciente del INAIGEM reporta ya una pérdida acumulada de 59.15% de superficie glaciar entre 1962 y 2024, mientras la población del Pacífico supera los ~22 millones con el mismo 1.8% de agua disponible.',
+      },
+      microChecks: [
+        {
+          id: 'm0-l2-q1',
+          question: '¿Qué porcentaje aproximado del agua superficial del Perú corresponde a la vertiente del Pacífico y qué tipo de cuenca es el Lago Titicaca?',
+          options: [
+            '1.8% del agua — cuenca endorreica',
+            '21.7% del agua — cuenca exorreica',
+            '1.8% del agua — cuenca arreica',
+            '10.5% del agua — cuenca endorreica',
+          ],
+          correctIndex: 0,
+          explanation: 'El Pacífico concentra solo el 1.8% del agua (en 21.7% del territorio) y el Lago Titicaca conforma un sistema endorreico (circulación cerrada hacia un lago).',
+        },
+      ],
+    },
+    {
+      id: 'm0-l3',
+      moduleId: '0',
+      order: 3,
+      title: 'Clima SENAMHI, Suelos Costeros y Proyectos Hidráulicos',
+      subtitle: 'Clasificación Thornthwaite, asociaciones edáficas costeras y trasvases intercuenca',
+      durationMin: 6,
+      coreIdea: [
+        'Según la clasificación climática de Warren Thornthwaite (SENAMHI 2020), la Costa peruana presenta climas áridos y extremadamente áridos con déficit de humedad todo el año E(d) B\', donde sin riego es imposible sostener agricultura comercial.',
+        'De los 128.5 millones de ha del país, la Costa abarca 13.6 millones de ha (10.6%), agrupadas en 4 asociaciones de suelos: Fluvisoles, Leptosoles, Regosoles y Vertisoles. El potencial agrícola nuevo (Regosoles + Vertisoles, descontando 25% marginales) ronda ~3.2 millones de ha.',
+        'Para irrigar la Costa árida, el Perú ha desarrollado grandes proyectos hidráulicos de trasvase desde cuencas húmedas andinas/amazónicas hacia cuencas secas del Pacífico, combinando incorporación de tierras nuevas, mejoramiento de valles y generación hidroeléctrica.',
+      ],
+      keyPoints: [
+        { title: 'Zonas climáticas SENAMHI', detail: 'Costa: extremadamente árida (<50 mm/año) y árida (50–300 mm/año; cálida <900 msnm y templada <1700 msnm). Sierra: subárida (300–600 mm) y subhúmeda (600–1200 mm). Selva: húmeda (1200–3600 mm) y extremadamente húmeda (>3600 mm).' },
+        { title: 'Fluvisoles (860,000 ha)', detail: 'Suelos de valles irrigados por depósitos aluviales, alta fertilidad natural (ej. Valle de Tambo).' },
+        { title: 'Leptosoles (8.4 millones ha)', detail: 'Suelos superficiales y limitados por roca; vocación de conservación.' },
+        { title: 'Regosoles (3.4 millones ha)', detail: 'Suelos de desierto poco desarrollados, arenosos; foco principal de proyectos de irrigación tecnificada.' },
+        { title: 'Vertisoles (960,000 ha)', detail: 'Textura fina con arcillas expansibles; alto potencial agrícola pero requieren cuidado de drenaje.' },
+        { title: 'Los 10 grandes proyectos costeros', detail: '1. Puyango-Tumbes, 2. Chira-Piura, 3. Olmos-Tinajones, 4. Jequetepeque-Zaña, 5. Chavimochic, 6. Chinecas, 7. Tambo Ccaracocha, 8. Majes-Siguas, 9. Pasto Grande, 10. Tacna.' },
+      ],
+      thresholds: [
+        { label: 'Costa Árida E(d) B\'', range: '0 – 300 mm/año', meaning: 'Déficit hídrico permanente; agricultura 100% dependiente de riego.', status: 'critico' },
+        { label: 'Potencial Costero Nuevo', range: '~3.2 millones ha', meaning: '(3.4 M Regosoles + 0.96 M Vertisoles) × 0.75 aprovechable.', status: 'optimo' },
+      ],
+      commonPitfall: {
+        title: 'Tratar los Regosoles desérticos como Fluvisoles de valle',
+        explanation: 'Los Regosoles costeros son arenosos, con muy baja retención de agua y altísima permeabilidad; aplicarles riegos pesados por gravedad genera percolación masiva hacia valles vecinos.',
+        howToAvoid: 'En Regosoles arenosos se requiere RLAF (goteo/microaspersión) y con frecuencia riego por pulsos cortos.',
+      },
+      modernBridge: {
+        title: 'Riego por pulsos en Regosoles arenosos costeros',
+        content: 'En proyectos como Olmos, Chavimochic o Majes, dividir la dosis diaria en 2 a 6 pulsos cortos mantiene el agua y los fertilizantes en los primeros 30–60 cm evitando percolación profunda.',
+        tools: ['Válvulas hidráulicas automatizadas', 'Sensores de frente húmedo a 10–70 cm', 'Variadores de frecuencia (VFD)'],
+      },
+      microChecks: [
+        {
+          id: 'm0-l3-q1',
+          question: '¿Qué asociación de suelos de la Costa peruana constituye el foco principal de los proyectos de irrigación en pampas desérticas?',
+          options: ['Leptosoles (8.4 M ha)', 'Regosoles (3.4 M ha)', 'Histosoles orgánicos', 'Andosoles volcánicos'],
+          correctIndex: 1,
+          explanation: 'Los Regosoles (3.4 millones de ha) son suelos desérticos poco desarrollados donde se asientan las grandes irrigaciones costeras, mientras los Leptosoles son suelos de conservación.',
+        },
+      ],
+    },
+    {
+      id: 'm0-l4',
+      moduleId: '0',
+      order: 4,
+      title: 'Impactos del Riego en Zonas Áridas y Caso Irrigación Majes',
+      subtitle: 'Salinización, sodicidad, nivelación, drenaje y la lección histórica de Majes–Siguas',
+      durationMin: 7,
+      coreIdea: [
+        'Irrigar el desierto sin planificación edáfica ni control de módulos de riego desencadena cuatro impactos graves: (1) alteración por nivelación (exposición de material original), (2) cambios hidrológicos (elevación de napa freática y filtraciones), (3) salinización y (4) sodicidad (dispersión de arcillas y colmatación de drenes).',
+        'El inventario histórico ONERN (1986) evaluó ~960,275 ha en la Costa peruana y halló ~299,873 ha (31.2%) afectadas por sales, con valles críticos como Caplina (58.4%), Tumbes (57.6%), Cañete (42.9%), Chancay-Lambayeque (32.8%) y Chicama (28.8%).',
+        'El Caso Irrigación Majes (Arequipa) ejemplifica cómo el sobrerriego en suelos arenosos sobre gravas (agua desde represa Condoroma a 4,158 msnm hacia pampa Majes a 1,400 msnm) produjo filtraciones masivas hacia el valle de Siguas, deslizamientos (El Zarzal 2004–2023) y salinización extrema.',
+      ],
+      keyPoints: [
+        { title: 'Cédula Majes (2010)', detail: 'Alfalfa 53.9% (365 d, 17,671.4 m³/ha, aspersión), Maíz forrajero 25.1% (6,959.5 m³/ha, goteo), Cebolla roja 7.8% (4,354.7 m³/ha), Papa 7.1% (5,745.8 m³/ha), Páprika 5.6% (8,544.0 m³/ha).' },
+        { title: 'Impacto geomorfológico e hídrico (Zeballos 2020)', detail: 'El exceso de riego y fertilización infiltró a través de gravas aflorando en el valle de Siguas: detonó la remoción en masa de El Zarzal y disparó la CE en pasta saturada de 0.53–5.07 dS/m (zona A) a 131.56–171.34 dS/m (zona B), elevando la CE del río de 0.51–0.56 a 0.79–1.21 dS/m.' },
+      ],
+      thresholds: [
+        { label: 'Costa Afectada por Sales (ONERN)', range: '31.2% (~299,873 ha)', meaning: 'Casi 1 de cada 3 hectáreas costeras evaluadas presenta salinidad.', status: 'critico' },
+        { label: 'CE Pasta Saturada Siguas Zona B', range: '131.6 – 171.3 dS/m', meaning: 'Salinización extrema por afloramiento de filtraciones desde Majes.', status: 'critico' },
+      ],
+      commonPitfall: {
+        title: 'Ignorar el drenaje subsuperficial al diseñar una irrigación en pampa alta',
+        explanation: 'El agua que percola bajo las raíces en una pampa elevada no "desaparece": migra lateralmente sobre estratos impermeables, arrastra sales fósiles del subsuelo y aflora en los valles inferiores.',
+        howToAvoid: 'Respetar estrictamente el módulo de riego, diseñar sistemas presurizados de alta eficiencia y planificar drenaje desde el día cero.',
+      },
+      debugNote: {
+        title: 'Errata tipográfica de origen en cuadro ONERN (1986) para Lima',
+        slideText: 'En el cuadro de salinidad por departamentos de la diapositiva de Introducción figura Lima con superficie agrícola 45,642 ha (valor repetido de Áncash) frente a 49,785 ha afectadas (superando el 100%).',
+        correction: 'Se mantiene como referencia histórica ONERN 1986 señalando explícitamente el error tipográfico de transcripción en el documento de origen.',
+      },
+      microChecks: [
+        {
+          id: 'm0-l4-q1',
+          question: '¿Cuál fue la causa agronómica detonante de las filtraciones, deslizamiento El Zarzal y salinización del valle de Siguas desde la Irrigación Majes?',
+          options: [
+            'Lluvias torrenciales superiores a 1,200 mm/año en la pampa de Majes',
+            'Incumplimiento del módulo de riego (sobrerriego) en suelos arenosos muy permeables sobre gravas',
+            'Uso exclusivo de agua de mar desalinizada',
+            'Falta total de cultivos forrajeros en la cédula',
+          ],
+          correctIndex: 1,
+          explanation: 'Majes recibe <2 mm de lluvia al año; el exceso de lámina aplicada (especialmente en alfalfa) infiltró rápidamente en suelos arenosos sobre gravas hasta aflorar en el valle de Siguas.',
+        },
+      ],
+    },
+    {
+      id: 'm0-l5',
+      moduleId: '0',
+      order: 5,
+      title: 'Estado Energético del Agua en el Suelo (Ψm) y Equivalencias',
+      subtitle: 'Regímenes hídricos de 0 a >15 bar y tabla maestra de conversiones de campo',
+      durationMin: 6,
+      coreIdea: [
+        'Las plantas no "sienten" directamente el porcentaje de humedad del suelo, sino la energía (tensión o succión matricial Ψm) con la que el suelo retiene el agua. A menor contenido de agua, la succión es mayor (potencial más negativo) y el cultivo gasta más energía para extraerla.',
+        'Los tres hitos de referencia universal son: 0 bar (Saturación), 0.3 / 0.33 bar (Capacidad de Campo, CC) y 15 bar (Punto de Marchitez Permanente, PMP).',
+        'Dominar las equivalencias entre bar, cbar, kPa, hPa, mca, PSI y pF, así como entre mm y m³/ha, es indispensable para todo cálculo en las Unidades I a IV.',
+      ],
+      formulas: [
+        {
+          label: 'Equivalencias maestras de presión / tensión y lámina',
+          formula: '1\\text{ bar} = 100\\text{ cbar} = 100\\text{ kPa} = 1000\\text{ hPa} \\approx 10.2\\text{ mca} \\approx 14.5\\text{ PSI}',
+          variables: [
+            { symbol: 'pF', meaning: 'Logaritmo decimal de la succión en cm H₂O o hPa (log₁₀ hPa)', unit: 'adim.' },
+            { symbol: '1\\text{ mm}', meaning: 'Equivale exactamente a 1 L/m² y a 10 m³/ha', unit: 'm³/ha' },
+          ],
+        },
+      ],
+      thresholds: [
+        { label: '0 – 0.3 bar (Exceso)', range: '0 – 30 cb', meaning: 'Arcillosos/mal drenaje; falta de oxígeno → producción nula/baja.', status: 'critico' },
+        { label: '0.3 – 1.0 bar (Óptimo)', range: '30 – 100 cb', meaning: 'Riego tecnificado, no salino, suelo bien drenado → MÁXIMA producción.', status: 'optimo' },
+        { label: '1.0 – 2.0 bar (Limitado)', range: '100 – 200 cb', meaning: 'Suelos arenosos; crecimiento deficiente, inicio de estrés.', status: 'alerta' },
+        { label: '2.0 – 5.0 bar (Crítico)', range: '200 – 500 cb', meaning: 'Suelos superficiales/pedregosos; estrés evidente y merma de cosecha.', status: 'alerta' },
+        { label: '5.0 – 15.0 bar (Dañino)', range: '500 – 1500 cb', meaning: 'Suelos salinos/sódicos; estrés severo, producción no comercial.', status: 'critico' },
+        { label: '> 15 bar (Letal)', range: '> 1500 cb (pF > 4.2)', meaning: 'Supera PMP: cese de crecimiento vegetal y muerte por marchitez.', status: 'critico' },
+      ],
+      commonPitfall: {
+        title: 'Confundir cbar (centibar) con bar o kPa',
+        explanation: '1 centibar equivale exactamente a 1 kPa (0.01 bar ≈ 10 cm H₂O). Confundir 30 cb con 30 bar multiplica por 100 la succión real.',
+        howToAvoid: 'Usa el Conversor Flotante en la esquina inferior derecha siempre que cambies entre bar, cbar, kPa, hPa, mca y pF.',
+      },
+      microChecks: [
+        {
+          id: 'm0-l5-q1',
+          question: '¿En qué rango de tensión matricial (Ψm) se obtiene la máxima producción vegetal bajo riego tecnificado sin salinidad?',
+          options: ['0 – 0.3 bar', '0.3 – 1.0 bar', '2.0 – 5.0 bar', '5.0 – 15.0 bar'],
+          correctIndex: 1,
+          explanation: 'Entre 0.3 y 1.0 bar el suelo se encuentra cerca de Capacidad de Campo con excelente aireación y mínima resistencia a la extracción radicular.',
+        },
+      ],
+    },
+  ],
+};
